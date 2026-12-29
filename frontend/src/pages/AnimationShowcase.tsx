@@ -29,7 +29,7 @@ export default function AnimationShowcase() {
   return (
     <div className="motion-page">
       <header className="motion-header container">
-        <Link className="motion-back-link" to="/">
+        <Link className="motion-back-link" to="/design-system">
           <ArrowLeft size={16} aria-hidden="true" />
           Design system
         </Link>
@@ -133,7 +133,7 @@ export default function AnimationShowcase() {
 
       <footer className="container motion-footer">
         <span>Natural easing · Consistent timing · Reduced-motion aware</span>
-        <Link to="/">Back to design system <ArrowLeft size={15} aria-hidden="true" /></Link>
+        <Link to="/design-system">Back to design system <ArrowLeft size={15} aria-hidden="true" /></Link>
       </footer>
     </div>
   );
