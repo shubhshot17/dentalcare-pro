@@ -4,7 +4,7 @@ The foundation for a full-stack dental clinic website. The frontend and backend 
 
 ## Requirements
 
-- Node.js 22.12 or newer
+- Node.js 22.18 or newer
 - npm
 
 ## Frontend
@@ -16,6 +16,9 @@ npm run dev
 ```
 
 Create a production build with `npm run build`.
+Run the TypeScript and React lint checks with `npm run lint`.
+
+The frontend includes React Router, Tailwind CSS, Motion, Lucide icons, React Hook Form with Zod resolvers, and an Axios client. Set `VITE_API_BASE_URL` as shown in `frontend/.env.example` to configure the API base URL.
 
 ## Backend
 
