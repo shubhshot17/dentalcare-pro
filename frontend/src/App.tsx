@@ -16,6 +16,7 @@ const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const AnimationShowcase = lazy(() => import('./pages/AnimationShowcase'));
 const DesignSystemPage = lazy(() => import('./pages/DesignSystemPage'));
+const ComponentShowcasePage = lazy(() => import('./pages/ComponentShowcasePage'));
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
       <Route element={<PreviewLayout />}>
         <Route path="/animations" element={<AnimationShowcase />} />
         <Route path="/design-system" element={<DesignSystemPage />} />
+        <Route path="/components" element={<ComponentShowcasePage />} />
       </Route>
     </Routes>
   );

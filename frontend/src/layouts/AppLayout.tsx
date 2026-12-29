@@ -31,6 +31,7 @@ function AppLayout() {
         <nav aria-label="Preview tools">
           <Link to="/design-system">Design system</Link>
           <Link to="/animations">Motion study</Link>
+          <Link to="/components">UI components</Link>
         </nav>
         <span className="footer-note">Care, considered.</span>
       </footer>
