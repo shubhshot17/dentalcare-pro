@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,6 +10,10 @@ import {
   Star,
   Stethoscope,
 } from 'lucide-react';
+import { AnimatePresence, useReducedMotion } from 'motion/react';
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import AnimationShowcase from './pages/AnimationShowcase';
+import { PageTransition } from './components/motion/PageTransition';
 
 const palette = [
   { name: 'Midnight', value: '#142f3a', className: 'swatch--midnight' },
@@ -21,18 +26,18 @@ const palette = [
 
 function Brand() {
   return (
-    <a className="brand" href="#top" aria-label="DentalCare Pro home">
+    <Link className="brand" to="/" aria-label="DentalCare Pro home">
       <span className="brand-mark" aria-hidden="true">
         <Sparkles size={19} strokeWidth={1.8} />
       </span>
       <span className="brand-name">
         DentalCare<span>Pro</span>
       </span>
-    </a>
+    </Link>
   );
 }
 
-function App() {
+function DesignSystemPage() {
   return (
     <div className="site-shell" id="top">
       <header className="site-header">
@@ -43,9 +48,9 @@ function App() {
             <a href="#type">Typography</a>
             <a href="#components">Components</a>
           </nav>
-          <a className="button button--nav" href="#components">
-            Design preview <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+          <Link className="button button--nav" to="/animations">
+            Motion preview <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </header>
 
@@ -247,6 +252,37 @@ function App() {
         <span className="footer-note">Care, considered.</span>
       </footer>
     </div>
+  );
+}
+
+function App() {
+  const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
+  const previousPath = useRef(location.pathname);
+
+  useEffect(() => {
+    if (previousPath.current === location.pathname) {
+      return;
+    }
+
+    previousPath.current = location.pathname;
+    if (shouldReduceMotion) {
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [location.pathname, shouldReduceMotion]);
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <PageTransition key={location.pathname}>
+        <Routes location={location}>
+          <Route path="/" element={<DesignSystemPage />} />
+          <Route path="/animations" element={<AnimationShowcase />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </PageTransition>
+    </AnimatePresence>
   );
 }
 
