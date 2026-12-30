@@ -9,8 +9,10 @@ import {
   CirclePlus,
   HeartHandshake,
   MessageCircle,
+  Quote,
   ShieldCheck,
   Sparkles,
+  Star,
   Stethoscope,
   Sun,
   UsersRound,
@@ -29,6 +31,7 @@ import { Link } from 'react-router-dom';
 import { Reveal } from '../components/motion/Reveal';
 import { StaggerGroup, StaggerItem } from '../components/motion/Stagger';
 import { featuredDoctors } from '../data/featuredDoctors';
+import { sampleTestimonials } from '../data/sampleTestimonials';
 
 const clinicHighlights = [
   {
@@ -449,6 +452,53 @@ export default function HomePage() {
                 </strong>
                 <h3>{title}</h3>
                 <p className="home-stats-description">{description}</p>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
+      </section>
+
+      <section className="home-testimonials-section" aria-labelledby="home-testimonials-title">
+        <div className="container home-testimonials">
+          <div className="home-testimonials-heading">
+            <p className="eyebrow"><span className="eyebrow-dot" /> A FEEL FOR OUR APPROACH</p>
+            <h2 id="home-testimonials-title">Care is personal. It should feel that way.</h2>
+            <p>
+              These fictional examples show the kind of thoughtful experience
+              we hope every patient can expect.
+            </p>
+            <p className="home-testimonials-disclaimer" role="note">
+              Demonstration content only: these fictional quotes and star visuals are not genuine patient reviews or ratings.
+            </p>
+          </div>
+
+          <StaggerGroup className="home-testimonials-grid" amount={0.12}>
+            {sampleTestimonials.map(({ name, initials, quote }) => (
+              <StaggerItem className="home-testimonial-card" key={name}>
+                <div className="home-testimonial-top">
+                  <span className="home-testimonial-quote-icon"><Quote size={25} aria-hidden="true" /></span>
+                  <div className="home-testimonial-rating">
+                    <span>ILLUSTRATIVE STARS</span>
+                    <span
+                      className="home-testimonial-stars"
+                      role="img"
+                      aria-label="Illustrative star visual only, not a genuine patient rating"
+                    >
+                      {Array.from({ length: 5 }, (_, index) => (
+                        <Star key={index} size={13} fill="currentColor" aria-hidden="true" />
+                      ))}
+                    </span>
+                  </div>
+                </div>
+                <span className="home-testimonial-demo-tag">FICTIONAL SAMPLE</span>
+                <blockquote>“{quote}”</blockquote>
+                <div className="home-testimonial-author">
+                  <span className="home-testimonial-initials" aria-hidden="true">{initials}</span>
+                  <span>
+                    <strong>{name}</strong>
+                    <small>Fictional sample name</small>
+                  </span>
+                </div>
               </StaggerItem>
             ))}
           </StaggerGroup>
