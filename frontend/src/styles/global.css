@@ -4410,3 +4410,182 @@ h2 {
     transform: none;
   }
 }
+
+.home-appointment-section {
+  padding-block: 4.5rem 5.25rem;
+  background: var(--color-linen);
+}
+
+.home-appointment-panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  overflow: hidden;
+  padding: clamp(2.5rem, 5vw, 4.25rem);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: var(--radius-xl);
+  color: var(--color-white);
+  background: var(--color-midnight);
+  box-shadow: 0 20px 55px rgb(20 47 58 / 12%);
+}
+
+.home-appointment-panel::before,
+.home-appointment-panel::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+.home-appointment-panel::before {
+  top: -12rem;
+  right: -5rem;
+  width: 30rem;
+  height: 30rem;
+  border: 1px solid rgb(151 206 194 / 13%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2.5rem rgb(151 206 194 / 3%),
+    0 0 0 5rem rgb(151 206 194 / 2%);
+}
+
+.home-appointment-panel::after {
+  inset: 0 0 0 auto;
+  width: 55%;
+  background: radial-gradient(ellipse at 85% 50%, rgb(38 123 118 / 18%), transparent 68%);
+}
+
+.home-appointment-copy {
+  max-width: 610px;
+}
+
+.home-appointment-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  color: #b7ddd5;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.home-appointment-copy h2 {
+  max-width: 590px;
+  margin: 0 0 0.9rem;
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4vw, 3.35rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.home-appointment-description {
+  max-width: 540px;
+  margin: 0;
+  color: rgb(255 255 255 / 76%);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.home-appointment-action {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 0.8rem;
+  flex: 0 0 auto;
+}
+
+.home-appointment-button {
+  min-height: 54px;
+  gap: 0.8rem;
+  padding-inline: 1.35rem;
+  box-shadow: 0 9px 24px rgb(0 0 0 / 15%);
+}
+
+.home-appointment-button svg {
+  transition: transform 180ms ease;
+}
+
+.home-appointment-button:hover svg {
+  transform: translateX(3px);
+}
+
+.home-appointment-action > p {
+  margin: 0;
+  color: rgb(255 255 255 / 68%);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .home-appointment-section {
+    padding-block: 3.5rem 4rem;
+  }
+
+  .home-appointment-panel {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.7rem;
+    padding: clamp(2rem, 7vw, 3rem);
+  }
+
+  .home-appointment-action {
+    justify-items: start;
+  }
+
+  .home-appointment-panel::before {
+    top: auto;
+    right: -13rem;
+    bottom: -16rem;
+  }
+
+  .home-appointment-panel::after {
+    width: 100%;
+    background: radial-gradient(ellipse at 100% 100%, rgb(38 123 118 / 17%), transparent 65%);
+  }
+}
+
+@media (max-width: 520px) {
+  .home-appointment-section {
+    padding-block: 2.75rem 3.25rem;
+  }
+
+  .home-appointment-panel {
+    gap: 1.45rem;
+    padding: 1.7rem 1.35rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .home-appointment-copy h2 {
+    font-size: 2.3rem;
+  }
+
+  .home-appointment-description {
+    font-size: 0.83rem;
+  }
+
+  .home-appointment-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .home-appointment-action {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-appointment-button svg {
+    transition: none;
+  }
+
+  .home-appointment-button:hover svg {
+    transform: none;
+  }
+}

@@ -507,6 +507,31 @@ export default function HomePage() {
       </section>
 
       <ClinicGallery />
+
+      <section className="home-appointment-section" aria-labelledby="home-appointment-title">
+        <div className="container">
+          <StaggerGroup className="home-appointment-panel" amount={0.25}>
+            <StaggerItem className="home-appointment-copy">
+              <p className="home-appointment-eyebrow">
+                <CalendarDays size={15} strokeWidth={1.8} aria-hidden="true" />
+                YOUR NEXT VISIT
+              </p>
+              <h2 id="home-appointment-title">Let’s make your next visit feel easier.</h2>
+              <p className="home-appointment-description">
+                Whether you’re due for a checkup or exploring your options,
+                take the first step toward care that feels right for you.
+              </p>
+            </StaggerItem>
+
+            <StaggerItem className="home-appointment-action">
+              <Link className="button button--primary home-appointment-button" to="/appointments">
+                Book Your Appointment <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <p>Thoughtful care starts with a conversation.</p>
+            </StaggerItem>
+          </StaggerGroup>
+        </div>
+      </section>
     </>
   );
 }
