@@ -136,7 +136,7 @@ function AppLayout() {
               className="mobile-menu-toggle"
               type="button"
               aria-expanded={isMenuOpen}
-              aria-controls="mobile-navigation"
+              aria-controls={isMenuOpen ? 'mobile-navigation' : undefined}
               aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               onClick={() => setOpenMenuPath(isMenuOpen ? null : location.pathname)}
             >

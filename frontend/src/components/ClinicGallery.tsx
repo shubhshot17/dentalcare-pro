@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { StaggerGroup, StaggerItem } from './motion/Stagger';
 import { clinicGallery } from '../data/clinicGallery';
 
@@ -79,10 +79,6 @@ export function ClinicGallery() {
     });
   };
 
-  const handleBackdropKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Escape') setActiveIndex(null);
-  };
-
   return (
     <section className="home-gallery-section" aria-labelledby="home-gallery-title">
       <div className="container home-gallery">
@@ -132,7 +128,6 @@ export function ClinicGallery() {
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) setActiveIndex(null);
             }}
-            onKeyDown={handleBackdropKeyDown}
           >
             <motion.div
               className="home-gallery-lightbox"
