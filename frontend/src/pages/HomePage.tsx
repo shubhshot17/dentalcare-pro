@@ -1,11 +1,17 @@
 import {
   ArrowRight,
+  ArrowUpRight,
+  Activity,
   BadgeCheck,
+  Braces,
   Building2,
   CalendarDays,
+  CirclePlus,
   HeartHandshake,
   ShieldCheck,
   Sparkles,
+  Stethoscope,
+  Sun,
   UsersRound,
 } from 'lucide-react';
 import { motion, useReducedMotion, type Variants } from 'motion/react';
@@ -32,6 +38,51 @@ const clinicHighlights = [
     icon: CalendarDays,
     title: 'Convenient appointments',
     description: 'Straightforward scheduling makes it easier to plan care around your routine.',
+  },
+];
+
+const homeServices = [
+  {
+    icon: Stethoscope,
+    title: 'General Dentistry',
+    slug: 'general-dentistry',
+    category: 'EVERYDAY CARE',
+    description: 'Routine exams, cleanings and preventive care for your everyday oral health.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Cosmetic Dentistry',
+    slug: 'cosmetic-dentistry',
+    category: 'SMILE ENHANCEMENTS',
+    description: 'Explore thoughtful options to refresh your smile, with a plan made for you.',
+  },
+  {
+    icon: CirclePlus,
+    title: 'Dental Implants',
+    slug: 'dental-implants',
+    category: 'TOOTH REPLACEMENT',
+    description: 'Learn about implant-supported tooth replacement and how treatment is planned.',
+  },
+  {
+    icon: Activity,
+    title: 'Root Canal Treatment',
+    slug: 'root-canal-treatment',
+    category: 'RESTORATIVE CARE',
+    description: 'We will talk you through care for the inside of a tooth and what to expect.',
+  },
+  {
+    icon: Braces,
+    title: 'Orthodontics',
+    slug: 'orthodontics',
+    category: 'ALIGNMENT OPTIONS',
+    description: 'Discover teeth-straightening options suited to your bite and preferences.',
+  },
+  {
+    icon: Sun,
+    title: 'Teeth Whitening',
+    slug: 'teeth-whitening',
+    category: 'COSMETIC CARE',
+    description: 'Ask about professional whitening options and what may suit your smile.',
   },
 ];
 
@@ -150,6 +201,44 @@ export default function HomePage() {
               </StaggerItem>
             ))}
           </StaggerGroup>
+        </div>
+      </section>
+
+      <section className="home-services-section" aria-labelledby="home-services-title">
+        <div className="container home-services">
+          <div className="home-services-heading">
+            <p className="eyebrow"><span className="eyebrow-dot" /> OUR SERVICES</p>
+            <h2 id="home-services-title">Care for every kind of smile.</h2>
+            <p>
+              From routine checkups to more focused treatments, explore your
+              options with a team that puts your comfort first.
+            </p>
+          </div>
+
+          <StaggerGroup className="home-services-grid" amount={0.12}>
+            {homeServices.map(({ icon: Icon, title, slug, category, description }, index) => (
+              <StaggerItem className="home-service-card" key={slug}>
+                <div className="home-service-visual" aria-hidden="true">
+                  <span className="home-service-category">{category}</span>
+                  <Icon size={38} strokeWidth={1.45} />
+                  <span className="home-service-number">{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <div className="home-service-copy">
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <Link className="home-service-link" to={`/services/${slug}`}>
+                    Learn More <ArrowUpRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+
+          <div className="home-services-action">
+            <Link className="button button--outline" to="/services">
+              View All Services <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
     </>
