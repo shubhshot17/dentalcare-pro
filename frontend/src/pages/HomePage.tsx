@@ -15,7 +15,16 @@ import {
   Sun,
   UsersRound,
 } from 'lucide-react';
-import { motion, useReducedMotion, type Variants } from 'motion/react';
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type Variants,
+} from 'motion/react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../components/motion/Reveal';
 import { StaggerGroup, StaggerItem } from '../components/motion/Stagger';
@@ -106,6 +115,56 @@ const clinicValues = [
     description: 'We explain your options and help you decide on a comfortable next step.',
   },
 ];
+
+const clinicStats = [
+  {
+    icon: Stethoscope,
+    title: 'Featured services',
+    value: 6,
+    description: 'Explore a range of care options on this page.',
+  },
+  {
+    icon: HeartHandshake,
+    title: 'Care approach',
+    value: 3,
+    description: 'Compassion, modern spaces and clear guidance.',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Appointment availability',
+    value: 'Ask us',
+    description: 'Contact the clinic to discuss available times.',
+  },
+  {
+    icon: MessageCircle,
+    title: 'Patient support',
+    value: 'Here to help',
+    description: 'Friendly guidance to help you understand your options.',
+  },
+];
+
+function CountUpValue({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.65 });
+  const count = useMotionValue(0);
+  const displayValue = useTransform(count, (current) => Math.round(current).toString());
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!isInView) {
+      return;
+    }
+
+    const controls = animate(count, value, {
+      duration: shouldReduceMotion ? 0 : 1.2,
+      ease: 'easeOut',
+    });
+
+    return () => controls.stop();
+  }, [count, isInView, shouldReduceMotion, value]);
+
+  return <motion.span ref={ref} aria-label={`${value} (illustrative)`}>{displayValue}</motion.span>;
+}
 
 const copyVariants = {
   hidden: {},
@@ -363,6 +422,36 @@ export default function HomePage() {
               View All Doctors <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="home-stats-section" aria-labelledby="home-stats-title">
+        <div className="container home-stats">
+          <div className="home-stats-heading">
+            <p className="home-stats-eyebrow">A THOUGHTFUL APPROACH</p>
+            <h2 id="home-stats-title">The details behind better care.</h2>
+            <p>
+              A few ways we make it easier to explore dental care with clarity
+              and confidence.
+            </p>
+            <p className="home-stats-disclaimer" role="note">
+              Illustrative demonstration values, not clinic performance metrics or live availability.
+            </p>
+          </div>
+
+          <StaggerGroup className="home-stats-grid" amount={0.15}>
+            {clinicStats.map(({ icon: Icon, title, value, description }) => (
+              <StaggerItem className="home-stats-card" key={title}>
+                <span className="home-stats-icon"><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span>
+                <p className="home-stats-card-label">ILLUSTRATIVE VALUE</p>
+                <strong className="home-stats-value">
+                  {typeof value === 'number' ? <CountUpValue value={value} /> : value}
+                </strong>
+                <h3>{title}</h3>
+                <p className="home-stats-description">{description}</p>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
         </div>
       </section>
     </>
