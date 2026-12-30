@@ -30,6 +30,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../components/motion/Reveal';
 import { StaggerGroup, StaggerItem } from '../components/motion/Stagger';
+import { ClinicGallery } from '../components/ClinicGallery';
 import { featuredDoctors } from '../data/featuredDoctors';
 import { sampleTestimonials } from '../data/sampleTestimonials';
 
@@ -504,6 +505,8 @@ export default function HomePage() {
           </StaggerGroup>
         </div>
       </section>
+
+      <ClinicGallery />
     </>
   );
 }
