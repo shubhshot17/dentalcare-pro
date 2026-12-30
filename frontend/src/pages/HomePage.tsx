@@ -19,6 +19,7 @@ import { motion, useReducedMotion, type Variants } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../components/motion/Reveal';
 import { StaggerGroup, StaggerItem } from '../components/motion/Stagger';
+import { featuredDoctors } from '../data/featuredDoctors';
 
 const clinicHighlights = [
   {
@@ -309,6 +310,59 @@ export default function HomePage() {
               </Link>
             </StaggerItem>
           </StaggerGroup>
+        </div>
+      </section>
+
+      <section className="home-doctors-section" aria-labelledby="home-doctors-title">
+        <div className="container home-doctors">
+          <div className="home-doctors-heading">
+            <p className="eyebrow"><span className="eyebrow-dot" /> MEET THE TEAM</p>
+            <h2 id="home-doctors-title">A little more about your care team.</h2>
+            <p>
+              Get to know the people behind our thoughtful, patient-first
+              approach to dentistry.
+            </p>
+            <p className="home-doctors-disclaimer" role="note">
+              Demonstration content only: all names, portraits, qualifications and
+              biographies are fictional samples and do not represent licensed practitioners.
+            </p>
+          </div>
+
+          <StaggerGroup className="home-doctors-grid" amount={0.12}>
+            {featuredDoctors.map((doctor) => (
+              <StaggerItem className="home-doctor-card" key={doctor.name}>
+                <div className="home-doctor-portrait">
+                  <img src={doctor.imageUrl} alt={doctor.imageAlt} loading="lazy" />
+                  <span className="home-doctor-demo-tag">DEMO PROFILE</span>
+                </div>
+                <div className="home-doctor-copy">
+                  <h3>{doctor.name}</h3>
+                  <div className="home-doctor-detail">
+                    <span>Sample qualification</span>
+                    <strong>{doctor.qualification}</strong>
+                  </div>
+                  <div className="home-doctor-detail">
+                    <span>Sample specialization</span>
+                    <strong>{doctor.specialization}</strong>
+                  </div>
+                  <p>{doctor.introduction}</p>
+                  <Link
+                    className="home-doctor-link"
+                    to="/doctors"
+                    aria-label={`View profile for ${doctor.name} (demonstration profile)`}
+                  >
+                    View Profile <ArrowUpRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+
+          <div className="home-doctors-action">
+            <Link className="button button--primary" to="/doctors">
+              View All Doctors <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
     </>
