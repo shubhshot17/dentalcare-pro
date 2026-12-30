@@ -8,6 +8,7 @@ import {
   CalendarDays,
   CirclePlus,
   HeartHandshake,
+  MessageCircle,
   ShieldCheck,
   Sparkles,
   Stethoscope,
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 import { motion, useReducedMotion, type Variants } from 'motion/react';
 import { Link } from 'react-router-dom';
+import { Reveal } from '../components/motion/Reveal';
 import { StaggerGroup, StaggerItem } from '../components/motion/Stagger';
 
 const clinicHighlights = [
@@ -83,6 +85,24 @@ const homeServices = [
     slug: 'teeth-whitening',
     category: 'COSMETIC CARE',
     description: 'Ask about professional whitening options and what may suit your smile.',
+  },
+];
+
+const clinicValues = [
+  {
+    icon: HeartHandshake,
+    title: 'Care, with compassion',
+    description: 'A warm welcome and time to understand what matters to you.',
+  },
+  {
+    icon: Building2,
+    title: 'Modern by design',
+    description: 'Thoughtfully equipped spaces support a considered care experience.',
+  },
+  {
+    icon: MessageCircle,
+    title: 'Clear, personal guidance',
+    description: 'We explain your options and help you decide on a comfortable next step.',
   },
 ];
 
@@ -239,6 +259,56 @@ export default function HomePage() {
               View All Services <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="home-about-section" aria-labelledby="home-about-title">
+        <div className="container home-about">
+          <Reveal className="home-about-photo" animation="scale" amount={0.18}>
+            <img
+              src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1400&q=85"
+              alt="A dental professional reviewing imaging with a patient in a modern clinic"
+              loading="lazy"
+            />
+            <div className="home-about-photo-note">
+              <span className="home-about-photo-mark"><HeartHandshake size={18} aria-hidden="true" /></span>
+              <span>Thoughtful care starts with listening.</span>
+            </div>
+          </Reveal>
+
+          <StaggerGroup className="home-about-copy" amount={0.18}>
+            <StaggerItem className="home-about-label">
+              <p className="eyebrow"><span className="eyebrow-dot" /> ABOUT OUR CLINIC</p>
+            </StaggerItem>
+            <StaggerItem className="home-about-title">
+              <h2 id="home-about-title">Dental care that sees the whole person.</h2>
+            </StaggerItem>
+            <StaggerItem className="home-about-description">
+              <p>
+                We pair professional dental services with a compassionate,
+                patient-first approach. From our modern spaces to the way we
+                explain every option, your comfort is part of the care.
+              </p>
+            </StaggerItem>
+
+            {clinicValues.map(({ icon: Icon, title, description }) => (
+              <StaggerItem className="home-about-value" key={title}>
+                <span className="home-about-value-icon">
+                  <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <span>
+                  <strong>{title}</strong>
+                  <small>{description}</small>
+                </span>
+              </StaggerItem>
+            ))}
+
+            <StaggerItem className="home-about-action">
+              <Link className="button button--primary" to="/about">
+                Meet Our Clinic <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </StaggerItem>
+          </StaggerGroup>
         </div>
       </section>
     </>

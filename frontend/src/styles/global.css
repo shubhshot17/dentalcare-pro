@@ -3261,3 +3261,182 @@ h2 {
     transform: none;
   }
 }
+
+.home-about-section {
+  background: var(--color-white);
+}
+
+.home-about {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  align-items: center;
+  gap: clamp(3rem, 7vw, 6.25rem);
+  padding-block: 6rem;
+}
+
+.home-about-photo {
+  height: clamp(420px, 43vw, 550px);
+  position: relative;
+  z-index: 0;
+  border-radius: var(--radius-xl);
+}
+
+.home-about-photo::before {
+  position: absolute;
+  z-index: -1;
+  top: -0.85rem;
+  left: -0.85rem;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(38 123 118 / 18%);
+  border-radius: 50%;
+  content: "";
+}
+
+.home-about-photo > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center;
+  box-shadow: 0 22px 54px rgb(20 47 58 / 12%);
+}
+
+.home-about-photo-note {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: var(--radius-md);
+  color: var(--color-midnight);
+  background: rgb(255 255 255 / 93%);
+  box-shadow: 0 10px 28px rgb(20 47 58 / 10%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.home-about-photo-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--color-teal);
+  background: var(--color-mist);
+}
+
+.home-about-copy {
+  min-width: 0;
+  max-width: 540px;
+}
+
+.home-about-label .eyebrow {
+  margin-bottom: 0.9rem;
+}
+
+.home-about-title h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.65rem, 4.1vw, 3.65rem);
+  line-height: 1.06;
+}
+
+.home-about-description p {
+  max-width: 500px;
+  margin-bottom: 1.55rem;
+  color: var(--color-slate);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.home-about-value {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-top: 0.95rem;
+}
+
+.home-about-value-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--color-teal);
+  background: var(--color-mist);
+}
+
+.home-about-value strong,
+.home-about-value small {
+  display: block;
+}
+
+.home-about-value strong {
+  margin: 0.05rem 0 0.2rem;
+  color: var(--color-midnight);
+  font-size: 0.79rem;
+  font-weight: 600;
+}
+
+.home-about-value small {
+  color: var(--color-slate);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.home-about-action {
+  margin-top: 1.7rem;
+}
+
+.home-about-action .button {
+  min-height: 48px;
+  padding-inline: 1.25rem;
+}
+
+@media (max-width: 800px) {
+  .home-about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.6rem;
+    padding-block: 4.5rem;
+  }
+
+  .home-about-photo {
+    width: 100%;
+    height: clamp(390px, 66vw, 520px);
+  }
+
+  .home-about-copy {
+    max-width: 650px;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-about {
+    gap: 2rem;
+    padding-block: 3.75rem;
+  }
+
+  .home-about-photo {
+    height: 350px;
+    border-radius: var(--radius-lg);
+  }
+
+  .home-about-photo-note {
+    right: 0.7rem;
+    bottom: 0.7rem;
+    left: 0.7rem;
+    padding: 0.7rem;
+  }
+
+  .home-about-title h2 {
+    font-size: 2.65rem;
+  }
+}
