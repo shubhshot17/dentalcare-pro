@@ -346,11 +346,11 @@ export default function HomePage() {
           </div>
 
           <StaggerGroup className="home-doctors-grid" amount={0.12}>
-            {featuredDoctors.map((doctor) => (
-              <StaggerItem className="home-doctor-card" key={doctor.name}>
+            {featuredDoctors.slice(0, 3).map((doctor) => (
+              <StaggerItem className="home-doctor-card" id={`doctor-${doctor.slug}`} key={doctor.slug}>
                 <div className="home-doctor-portrait">
                   <img src={doctor.imageUrl} alt={doctor.imageAlt} loading="lazy" />
-                  <span className="home-doctor-demo-tag">DEMO PROFILE</span>
+                  <span className="home-doctor-demo-tag">FICTIONAL DEMO</span>
                 </div>
                 <div className="home-doctor-copy">
                   <h3>{doctor.name}</h3>
@@ -365,7 +365,7 @@ export default function HomePage() {
                   <p>{doctor.introduction}</p>
                   <Link
                     className="home-doctor-link"
-                    to="/doctors"
+                    to={`/doctors#doctor-${doctor.slug}`}
                     aria-label={`View profile for ${doctor.name} (demonstration profile)`}
                   >
                     View Profile <ArrowUpRight size={16} aria-hidden="true" />
