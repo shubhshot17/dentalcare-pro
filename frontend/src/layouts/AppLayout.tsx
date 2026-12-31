@@ -15,6 +15,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import Brand from '../components/Brand';
 import AnimatedOutlet from '../components/layout/AnimatedOutlet';
 import { gentleTransition } from '../animations/variants';
+import { dentalServices } from '../data/dentalServices';
 
 const navigationItems = [
   { label: 'Home', to: '/', end: true },
@@ -33,14 +34,10 @@ const footerNavigationItems = [
   { label: 'Book an appointment', to: '/appointments' },
 ];
 
-const footerServiceItems = [
-  { label: 'General Dentistry', to: '/services/general-dentistry' },
-  { label: 'Cosmetic Dentistry', to: '/services/cosmetic-dentistry' },
-  { label: 'Dental Implants', to: '/services/dental-implants' },
-  { label: 'Root Canal Treatment', to: '/services/root-canal-treatment' },
-  { label: 'Orthodontics', to: '/services/orthodontics' },
-  { label: 'Teeth Whitening', to: '/services/teeth-whitening' },
-];
+const footerServiceItems = dentalServices.slice(0, 6).map(({ title, slug }) => ({
+  label: title,
+  to: `/services/${slug}`,
+}));
 
 const footerSocialItems = [
   { label: 'Instagram', href: 'https://www.instagram.com/', icon: Camera },

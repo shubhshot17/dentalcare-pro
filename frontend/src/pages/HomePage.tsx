@@ -1,12 +1,9 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  Activity,
   BadgeCheck,
-  Braces,
   Building2,
   CalendarDays,
-  CirclePlus,
   HeartHandshake,
   MessageCircle,
   Quote,
@@ -14,7 +11,6 @@ import {
   Sparkles,
   Star,
   Stethoscope,
-  Sun,
   UsersRound,
 } from 'lucide-react';
 import {
@@ -31,6 +27,7 @@ import { Link } from 'react-router-dom';
 import { Reveal } from '../components/motion/Reveal';
 import { StaggerGroup, StaggerItem } from '../components/motion/Stagger';
 import { ClinicGallery } from '../components/ClinicGallery';
+import { dentalServices } from '../data/dentalServices';
 import { featuredDoctors } from '../data/featuredDoctors';
 import { sampleTestimonials } from '../data/sampleTestimonials';
 
@@ -57,50 +54,7 @@ const clinicHighlights = [
   },
 ];
 
-const homeServices = [
-  {
-    icon: Stethoscope,
-    title: 'General Dentistry',
-    slug: 'general-dentistry',
-    category: 'EVERYDAY CARE',
-    description: 'Routine exams, cleanings and preventive care for your everyday oral health.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Cosmetic Dentistry',
-    slug: 'cosmetic-dentistry',
-    category: 'SMILE ENHANCEMENTS',
-    description: 'Explore thoughtful options to refresh your smile, with a plan made for you.',
-  },
-  {
-    icon: CirclePlus,
-    title: 'Dental Implants',
-    slug: 'dental-implants',
-    category: 'TOOTH REPLACEMENT',
-    description: 'Learn about implant-supported tooth replacement and how treatment is planned.',
-  },
-  {
-    icon: Activity,
-    title: 'Root Canal Treatment',
-    slug: 'root-canal-treatment',
-    category: 'RESTORATIVE CARE',
-    description: 'We will talk you through care for the inside of a tooth and what to expect.',
-  },
-  {
-    icon: Braces,
-    title: 'Orthodontics',
-    slug: 'orthodontics',
-    category: 'ALIGNMENT OPTIONS',
-    description: 'Discover teeth-straightening options suited to your bite and preferences.',
-  },
-  {
-    icon: Sun,
-    title: 'Teeth Whitening',
-    slug: 'teeth-whitening',
-    category: 'COSMETIC CARE',
-    description: 'Ask about professional whitening options and what may suit your smile.',
-  },
-];
+const homeServices = dentalServices.slice(0, 6);
 
 const clinicValues = [
   {
