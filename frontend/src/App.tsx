@@ -12,6 +12,7 @@ const DoctorsPage = lazy(() => import('./pages/DoctorsPage'));
 const DoctorProfilePage = lazy(() => import('./pages/DoctorProfilePage'));
 const AppointmentsPage = lazy(() => import('./pages/AppointmentsPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
@@ -31,6 +32,7 @@ function App() {
         <Route path="/doctors/:slug" element={<DoctorProfilePage />} />
         <Route path="/appointments" element={<AppointmentsPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 

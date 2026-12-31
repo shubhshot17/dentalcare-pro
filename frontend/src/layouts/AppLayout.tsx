@@ -249,9 +249,7 @@ function AppLayout() {
           <div className="app-footer-bottom">
             <p>© {new Date().getFullYear()} DentalCare Pro. All rights reserved.</p>
             <nav aria-label="Legal information">
-              <Link to="/privacy-policy" aria-label="Privacy Policy — coming soon">
-                Privacy Policy <span>Coming soon</span>
-              </Link>
+              <Link to="/privacy-policy">Privacy Policy</Link>
               <Link to="/terms-and-conditions" aria-label="Terms and Conditions — coming soon">
                 Terms and Conditions <span>Coming soon</span>
               </Link>
