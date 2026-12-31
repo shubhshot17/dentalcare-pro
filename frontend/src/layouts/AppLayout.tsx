@@ -250,9 +250,7 @@ function AppLayout() {
             <p>© {new Date().getFullYear()} DentalCare Pro. All rights reserved.</p>
             <nav aria-label="Legal information">
               <Link to="/privacy-policy">Privacy Policy</Link>
-              <Link to="/terms-and-conditions" aria-label="Terms and Conditions — coming soon">
-                Terms and Conditions <span>Coming soon</span>
-              </Link>
+              <Link to="/terms">Terms and Conditions</Link>
             </nav>
           </div>
         </div>
