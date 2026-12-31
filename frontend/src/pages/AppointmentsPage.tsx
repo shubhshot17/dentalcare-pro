@@ -14,6 +14,7 @@ import { useForm, useWatch, type UseFormRegisterReturn } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { z } from 'zod';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { FaqAccordion } from '../components/ui/FaqAccordion';
 import { FormInput } from '../components/ui/FormFields';
 import { Reveal } from '../components/motion/Reveal';
 import { dentalServices } from '../data/dentalServices';
@@ -457,6 +458,12 @@ export default function AppointmentsPage() {
           </div>
         </div>
       </section>
+
+      <FaqAccordion
+        title="Questions before you request a visit?"
+        description="A few answers about booking, preparing for your first visit, and choosing a dentist."
+        eyebrow="APPOINTMENT QUESTIONS"
+      />
     </div>
   );
 }

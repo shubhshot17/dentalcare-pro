@@ -14,6 +14,7 @@ import { Link } from 'react-router-dom';
 import { z } from 'zod';
 import { Reveal } from '../components/motion/Reveal';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { FaqAccordion } from '../components/ui/FaqAccordion';
 import { FormInput, Textarea } from '../components/ui/FormFields';
 import { submitContactEnquiry } from '../services/contactApi';
 
@@ -275,6 +276,12 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
+
+      <FaqAccordion
+        title="A few helpful things to know."
+        description="Answers to common questions about contacting the clinic and planning a visit."
+        eyebrow="COMMON QUESTIONS"
+      />
 
       <section className="contact-cta-section">
         <Reveal className="container contact-cta-card">
