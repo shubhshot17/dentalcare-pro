@@ -9771,30 +9771,30 @@ a.contact-info-card:hover {
   }
 }
 
-.privacy-policy-page {
+.legal-document-page {
   color: var(--color-midnight);
 }
 
-.privacy-policy-hero {
+.legal-document-hero {
   padding-block: 1.2rem 4.5rem;
   background:
     radial-gradient(ellipse at 86% 20%, rgb(220 236 231 / 82%), transparent 34rem),
     var(--color-porcelain);
 }
 
-.privacy-policy-hero-inner {
+.legal-document-hero-inner {
   position: relative;
 }
 
-.privacy-policy-breadcrumbs {
+.legal-document-breadcrumbs {
   margin-bottom: 3rem;
 }
 
-.privacy-policy-hero-copy {
+.legal-document-hero-copy {
   max-width: 760px;
 }
 
-.privacy-policy-hero-copy h1 {
+.legal-document-hero-copy h1 {
   margin: 0.75rem 0 0.8rem;
   font-family: var(--font-display);
   font-size: clamp(3.2rem, 7vw, 5.25rem);
@@ -9803,7 +9803,7 @@ a.contact-info-card:hover {
   line-height: 1;
 }
 
-.privacy-policy-hero-copy > p:not(.eyebrow) {
+.legal-document-hero-copy > p:not(.eyebrow) {
   max-width: 620px;
   margin: 0;
   color: var(--color-slate);
@@ -9811,7 +9811,7 @@ a.contact-info-card:hover {
   line-height: 1.8;
 }
 
-.privacy-policy-updated {
+.legal-document-updated {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -9820,23 +9820,23 @@ a.contact-info-card:hover {
   font-size: 0.7rem;
 }
 
-.privacy-policy-updated svg {
+.legal-document-updated svg {
   color: var(--color-teal);
 }
 
-.privacy-policy-main {
+.legal-document-main {
   padding-block: 4.5rem 6.5rem;
   background: var(--color-mist);
 }
 
-.privacy-policy-layout {
+.legal-document-layout {
   display: grid;
   grid-template-columns: minmax(190px, 0.38fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(1.75rem, 4vw, 3.5rem);
 }
 
-.privacy-policy-toc {
+.legal-document-toc {
   position: sticky;
   top: 7rem;
   padding: 1.25rem;
@@ -9845,14 +9845,14 @@ a.contact-info-card:hover {
   background: rgb(255 255 255 / 78%);
 }
 
-.privacy-policy-toc-title {
+.legal-document-toc-title {
   margin: 0 0 0.8rem;
   color: var(--color-midnight);
   font-size: 0.73rem;
   font-weight: 700;
 }
 
-.privacy-policy-toc ul {
+.legal-document-toc ul {
   display: grid;
   gap: 0.2rem;
   margin: 0;
@@ -9860,7 +9860,7 @@ a.contact-info-card:hover {
   list-style: none;
 }
 
-.privacy-policy-toc a {
+.legal-document-toc a {
   display: block;
   padding: 0.38rem 0.25rem;
   border-radius: 0.35rem;
@@ -9870,12 +9870,12 @@ a.contact-info-card:hover {
   transition: color 160ms ease, background 160ms ease;
 }
 
-.privacy-policy-toc a:hover {
+.legal-document-toc a:hover {
   color: var(--color-teal-hover);
   background: var(--color-mist);
 }
 
-.privacy-policy-document {
+.legal-document-content {
   min-width: 0;
   padding: clamp(1.4rem, 4vw, 3.25rem);
   border: 1px solid rgb(20 47 58 / 7%);
@@ -9884,7 +9884,7 @@ a.contact-info-card:hover {
   box-shadow: var(--shadow-card);
 }
 
-.privacy-policy-intro {
+.legal-document-intro {
   margin: 0 0 1.7rem;
   color: var(--color-midnight-soft);
   font-family: var(--font-display);
@@ -9892,7 +9892,7 @@ a.contact-info-card:hover {
   line-height: 1.55;
 }
 
-.privacy-policy-placeholder-notice {
+.legal-document-notice {
   display: flex;
   align-items: flex-start;
   gap: 0.9rem;
@@ -9903,7 +9903,7 @@ a.contact-info-card:hover {
   background: #fbf7ed;
 }
 
-.privacy-policy-notice-icon {
+.legal-document-notice-icon {
   display: grid;
   width: 36px;
   height: 36px;
@@ -9914,7 +9914,7 @@ a.contact-info-card:hover {
   background: rgb(170 126 62 / 12%);
 }
 
-.privacy-policy-placeholder-notice h2 {
+.legal-document-notice h2 {
   margin: 0.1rem 0 0.4rem;
   color: var(--color-midnight);
   font-family: var(--font-body);
@@ -9923,30 +9923,30 @@ a.contact-info-card:hover {
   letter-spacing: 0;
 }
 
-.privacy-policy-placeholder-notice p {
+.legal-document-notice p {
   margin: 0;
   color: #62594a;
   font-size: 0.7rem;
   line-height: 1.7;
 }
 
-.privacy-policy-placeholder-notice strong,
-.privacy-policy-inline-placeholder,
-.privacy-policy-section > p strong {
+.legal-document-notice strong,
+.legal-document-inline-placeholder,
+.legal-document-section > p strong {
   color: #80602e;
   font-weight: 700;
 }
 
-.privacy-policy-sections {
+.legal-document-sections {
   display: grid;
   gap: 1.7rem;
 }
 
-.privacy-policy-section {
+.legal-document-section {
   scroll-margin-top: 7rem;
 }
 
-.privacy-policy-section h2 {
+.legal-document-section h2 {
   margin: 0 0 0.65rem;
   color: var(--color-midnight);
   font-family: var(--font-display);
@@ -9956,24 +9956,24 @@ a.contact-info-card:hover {
   line-height: 1.2;
 }
 
-.privacy-policy-section p {
+.legal-document-section p {
   margin: 0 0 0.75rem;
   color: var(--color-slate);
   font-size: 0.76rem;
   line-height: 1.85;
 }
 
-.privacy-policy-section p:last-child {
+.legal-document-section p:last-child {
   margin-bottom: 0;
 }
 
-.privacy-policy-inline-placeholder {
+.legal-document-inline-placeholder {
   padding: 0.75rem 0.9rem;
   border-left: 2px solid rgb(170 126 62 / 55%);
   background: #fbf7ed;
 }
 
-.privacy-policy-document-footer {
+.legal-document-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -9983,7 +9983,7 @@ a.contact-info-card:hover {
   border-top: 1px solid var(--color-border);
 }
 
-.privacy-policy-document-footer p {
+.legal-document-footer p {
   max-width: 540px;
   margin: 0;
   color: var(--color-muted);
@@ -9991,7 +9991,7 @@ a.contact-info-card:hover {
   line-height: 1.6;
 }
 
-.privacy-policy-document-footer a {
+.legal-document-footer a {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -10001,97 +10001,97 @@ a.contact-info-card:hover {
   font-weight: 700;
 }
 
-.privacy-policy-document-footer a:hover {
+.legal-document-footer a:hover {
   color: var(--color-teal-hover);
 }
 
 @media (max-width: 900px) {
-  .privacy-policy-layout {
+  .legal-document-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .privacy-policy-toc {
+  .legal-document-toc {
     position: static;
   }
 
-  .privacy-policy-toc ul {
+  .legal-document-toc ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1rem;
   }
 
-  .privacy-policy-document {
+  .legal-document-content {
     width: 100%;
   }
 }
 
 @media (max-width: 760px) {
-  .privacy-policy-hero {
+  .legal-document-hero {
     padding-bottom: 3.5rem;
   }
 
-  .privacy-policy-breadcrumbs {
+  .legal-document-breadcrumbs {
     margin-bottom: 2.5rem;
   }
 
-  .privacy-policy-main {
+  .legal-document-main {
     padding-block: 3.5rem 4.5rem;
   }
 }
 
 @media (max-width: 520px) {
-  .privacy-policy-hero {
+  .legal-document-hero {
     padding-top: 0.5rem;
   }
 
-  .privacy-policy-breadcrumbs {
+  .legal-document-breadcrumbs {
     margin-bottom: 2rem;
   }
 
-  .privacy-policy-hero-copy h1 {
+  .legal-document-hero-copy h1 {
     font-size: clamp(2.85rem, 13vw, 3.9rem);
   }
 
-  .privacy-policy-main {
+  .legal-document-main {
     padding-block: 2.5rem 3.5rem;
   }
 
-  .privacy-policy-toc {
+  .legal-document-toc {
     padding: 1rem;
   }
 
-  .privacy-policy-toc ul {
+  .legal-document-toc ul {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .privacy-policy-document {
+  .legal-document-content {
     padding: 1.2rem;
     border-radius: var(--radius-md);
   }
 
-  .privacy-policy-intro {
+  .legal-document-intro {
     font-size: 1.15rem;
   }
 
-  .privacy-policy-placeholder-notice {
+  .legal-document-notice {
     gap: 0.65rem;
     padding: 0.9rem;
   }
 
-  .privacy-policy-notice-icon {
+  .legal-document-notice-icon {
     width: 31px;
     height: 31px;
     flex-basis: 31px;
   }
 
-  .privacy-policy-section h2 {
+  .legal-document-section h2 {
     font-size: 1.38rem;
   }
 
-  .privacy-policy-section p {
+  .legal-document-section p {
     font-size: 0.72rem;
   }
 
-  .privacy-policy-document-footer {
+  .legal-document-footer {
     align-items: flex-start;
     flex-direction: column;
   }

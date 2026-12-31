@@ -73,13 +73,13 @@ export default function ComponentShowcasePage() {
             description="Gentle, routine care designed to help maintain a healthy smile."
             icon={ShieldCheck}
             badge="FOUNDATION"
-            to="/services/preventive-care"
+            to="/services/general-dentistry"
           />
           <ServiceCard
             title="Restorative care"
             description="Personal guidance and thoughtful options for your next step."
             icon={Smile}
-            to="/services/restorative-care"
+            to="/services/dental-crowns-and-bridges"
           />
         </div>
         <div className="ui-card-grid ui-card-grid--details">
