@@ -6,6 +6,9 @@ export type FeaturedDoctor = {
   qualification: string;
   specialization: string;
   introduction: string;
+  biography: string;
+  clinicalInterests: string[];
+  consultationInfo: string;
 };
 
 export const featuredDoctors: FeaturedDoctor[] = [
@@ -17,6 +20,9 @@ export const featuredDoctors: FeaturedDoctor[] = [
     qualification: 'Dental degree (fictional sample)',
     specialization: 'Family & preventive dentistry (fictional sample)',
     introduction: 'A fictional sample bio centered on thoughtful conversations and preventive care.',
+    biography: 'In this fictional profile, Dr. Chen enjoys helping patients feel comfortable asking questions and learning about everyday oral health. Her sample approach centers on listening first and sharing information in clear, approachable language.',
+    clinicalInterests: ['Preventive care conversations', 'Family dental visits', 'Patient education'],
+    consultationInfo: 'Illustrative schedule only: Monday–Thursday, 9:00 am–3:00 pm. No real appointments or practitioner availability are represented.',
   },
   {
     slug: 'julian-patel',
@@ -26,6 +32,9 @@ export const featuredDoctors: FeaturedDoctor[] = [
     qualification: 'Postgraduate dental study (fictional sample)',
     specialization: 'Restorative dentistry (fictional sample)',
     introduction: 'A fictional sample bio about making treatment options easier to understand.',
+    biography: 'This fictional demonstration bio describes Dr. Patel as someone who takes time to explain restorative options and answer questions. The sample profile reflects a calm, collaborative style of patient communication.',
+    clinicalInterests: ['Restorative care discussions', 'Treatment planning conversations', 'Clear patient guidance'],
+    consultationInfo: 'Illustrative schedule only: Tuesday–Friday, 10:00 am–4:00 pm. No real appointments or practitioner availability are represented.',
   },
   {
     slug: 'sofia-alvarez',
@@ -35,6 +44,9 @@ export const featuredDoctors: FeaturedDoctor[] = [
     qualification: 'Clinical dental training (fictional sample)',
     specialization: 'Cosmetic dentistry (fictional sample)',
     introduction: 'A fictional sample bio focused on attentive care shaped around each person.',
+    biography: 'In this fictional profile, Dr. Alvarez is interested in learning what matters most to each patient before discussing smile-care options. Her sample biography emphasizes thoughtful listening and realistic, individualized conversations.',
+    clinicalInterests: ['Cosmetic care discussions', 'Smile goals and preferences', 'Patient-centered planning'],
+    consultationInfo: 'Illustrative schedule only: Monday, Wednesday and Friday, 9:30 am–2:30 pm. No real appointments or practitioner availability are represented.',
   },
   {
     slug: 'elise-morgan',
@@ -44,6 +56,9 @@ export const featuredDoctors: FeaturedDoctor[] = [
     qualification: 'Dental studies (fictional sample)',
     specialization: 'Pediatric dentistry (fictional sample)',
     introduction: 'A fictional sample bio about helping younger patients feel welcome and heard.',
+    biography: 'This fictional sample profile describes Dr. Morgan as taking a gentle, age-aware approach to conversations with children and their families. The biography is demonstration content and does not describe a real practitioner.',
+    clinicalInterests: ['Child-friendly dental visits', 'Family oral-health conversations', 'Building comfortable routines'],
+    consultationInfo: 'Illustrative schedule only: Monday–Thursday, 8:30 am–2:00 pm. No real appointments or practitioner availability are represented.',
   },
   {
     slug: 'noah-williams',
@@ -53,6 +68,9 @@ export const featuredDoctors: FeaturedDoctor[] = [
     qualification: 'Dental degree (fictional sample)',
     specialization: 'Orthodontics (fictional sample)',
     introduction: 'A fictional sample bio focused on clear explanations and considered planning.',
+    biography: 'In this fictional profile, Dr. Williams enjoys helping patients understand alignment options and what an assessment may involve. His sample biography highlights clear explanations and time for questions.',
+    clinicalInterests: ['Orthodontic options discussions', 'Bite and alignment education', 'Collaborative care planning'],
+    consultationInfo: 'Illustrative schedule only: Tuesday–Saturday, 9:00 am–1:00 pm. No real appointments or practitioner availability are represented.',
   },
   {
     slug: 'aisha-rahman',
@@ -62,5 +80,8 @@ export const featuredDoctors: FeaturedDoctor[] = [
     qualification: 'Advanced dental education (fictional sample)',
     specialization: 'Gum care (fictional sample)',
     introduction: 'A fictional sample bio about taking time to listen and talk through care options.',
+    biography: 'This fictional demonstration bio presents Dr. Rahman as attentive to patients’ questions about gum health and daily care. The sample narrative focuses on listening and discussing information in a supportive way.',
+    clinicalInterests: ['Gum-health education', 'Preventive oral care', 'Patient questions and guidance'],
+    consultationInfo: 'Illustrative schedule only: Monday–Friday, 10:00 am–3:00 pm. No real appointments or practitioner availability are represented.',
   },
 ];

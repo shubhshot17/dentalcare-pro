@@ -365,7 +365,7 @@ export default function HomePage() {
                   <p>{doctor.introduction}</p>
                   <Link
                     className="home-doctor-link"
-                    to={`/doctors#doctor-${doctor.slug}`}
+                    to={`/doctors/${doctor.slug}`}
                     aria-label={`View profile for ${doctor.name} (demonstration profile)`}
                   >
                     View Profile <ArrowUpRight size={16} aria-hidden="true" />

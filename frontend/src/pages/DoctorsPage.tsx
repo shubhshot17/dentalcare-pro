@@ -127,7 +127,7 @@ export default function DoctorsPage() {
                   <p>{doctor.introduction}</p>
                   <Link
                     className="doctor-profile-link"
-                    to={`/doctors#doctor-${doctor.slug}`}
+                    to={`/doctors/${doctor.slug}`}
                     aria-label={`View fictional demonstration profile for ${doctor.name}`}
                   >
                     View Profile <ArrowUpRight size={16} aria-hidden="true" />

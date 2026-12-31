@@ -9,6 +9,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 const DoctorsPage = lazy(() => import('./pages/DoctorsPage'));
+const DoctorProfilePage = lazy(() => import('./pages/DoctorProfilePage'));
 const AppointmentsPage = lazy(() => import('./pages/AppointmentsPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
@@ -27,6 +28,7 @@ function App() {
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/services/:slug" element={<ServiceDetailPage />} />
         <Route path="/doctors" element={<DoctorsPage />} />
+        <Route path="/doctors/:slug" element={<DoctorProfilePage />} />
         <Route path="/appointments" element={<AppointmentsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />

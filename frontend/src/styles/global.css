@@ -7766,3 +7766,455 @@ h2 {
     transform: none;
   }
 }
+
+.doctor-detail-page {
+  overflow: clip;
+  background: var(--color-porcelain);
+}
+
+.doctor-detail-hero {
+  background:
+    radial-gradient(ellipse at 86% 12%, rgb(220 236 231 / 70%), transparent 35%),
+    var(--color-porcelain);
+}
+
+.doctor-detail-inner {
+  padding-block: 2rem 5.25rem;
+}
+
+.doctor-detail-breadcrumbs {
+  margin-bottom: 3.5rem;
+}
+
+.doctor-detail-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.82fr);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 7rem);
+}
+
+.doctor-detail-copy {
+  max-width: 610px;
+}
+
+.doctor-detail-demo-label {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 1.1rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgb(38 123 118 / 18%);
+  border-radius: var(--radius-pill);
+  color: var(--color-teal-hover);
+  background: var(--color-mist);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.doctor-detail-copy h1 {
+  margin-bottom: 1.35rem;
+  font-size: clamp(3.2rem, 6vw, 5rem);
+  line-height: 1.03;
+}
+
+.doctor-detail-credential {
+  display: grid;
+  gap: 0.24rem;
+  margin-bottom: 0.85rem;
+}
+
+.doctor-detail-credential > span {
+  color: var(--color-muted);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.doctor-detail-credential > strong {
+  color: var(--color-teal-hover);
+  font-size: 0.77rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.doctor-detail-intro {
+  max-width: 490px;
+  margin-block: 1.2rem 1.4rem;
+  color: var(--color-slate);
+  font-size: 0.84rem;
+  line-height: 1.8;
+}
+
+.doctor-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.35rem;
+}
+
+.doctor-detail-directory-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-teal);
+  font-size: 0.73rem;
+  font-weight: 600;
+  transition: color 160ms ease;
+}
+
+.doctor-detail-directory-link:hover {
+  color: var(--color-teal-hover);
+}
+
+.doctor-detail-portrait {
+  height: clamp(390px, 43vw, 535px);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 22px 54px rgb(20 47 58 / 13%);
+}
+
+.doctor-detail-portrait > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.doctor-detail-portrait-label {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: var(--radius-md);
+  color: var(--color-midnight);
+  background: rgb(255 255 255 / 93%);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(9px);
+}
+
+.doctor-detail-portrait-label svg {
+  color: var(--color-teal);
+}
+
+.doctor-detail-about {
+  background: var(--color-white);
+}
+
+.doctor-detail-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  align-items: start;
+  gap: clamp(3rem, 8vw, 7rem);
+  padding-block: 5rem;
+}
+
+.doctor-biography {
+  max-width: 640px;
+}
+
+.doctor-biography .eyebrow,
+.doctor-interests-card .eyebrow {
+  margin-bottom: 0.75rem;
+}
+
+.doctor-biography h2,
+.doctor-interests-card h2,
+.doctor-consultation-card h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  line-height: 1.1;
+}
+
+.doctor-biography > p:not(.eyebrow, .doctor-demo-caption) {
+  margin-bottom: 1.1rem;
+  color: var(--color-slate);
+  font-size: 0.86rem;
+  line-height: 1.85;
+}
+
+.doctor-demo-caption {
+  margin: 1.4rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.64rem;
+  line-height: 1.7;
+}
+
+.doctor-profile-sidebar {
+  display: grid;
+  gap: 1rem;
+}
+
+.doctor-interests-card,
+.doctor-consultation-card {
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-porcelain);
+}
+
+.doctor-interests-card h2,
+.doctor-consultation-card h2 {
+  font-size: 1.55rem;
+}
+
+.doctor-interest-disclaimer {
+  margin: -0.3rem 0 0.95rem;
+  color: var(--color-muted);
+  font-size: 0.62rem;
+}
+
+.doctor-interest-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.doctor-interest-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-slate);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.doctor-interest-item > span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--color-teal);
+  background: var(--color-sea-glass);
+}
+
+.doctor-consultation-card {
+  border-color: rgb(38 123 118 / 16%);
+  background: var(--color-mist);
+}
+
+.doctor-consultation-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.9rem;
+  border-radius: 12px;
+  color: var(--color-teal);
+  background: var(--color-white);
+}
+
+.doctor-consultation-label {
+  margin-bottom: 0.5rem;
+  color: var(--color-teal-hover);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.doctor-consultation-card h2 {
+  margin-bottom: 0.55rem;
+}
+
+.doctor-consultation-card > p:not(.doctor-consultation-label) {
+  margin-bottom: 0.65rem;
+  color: var(--color-slate);
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+.doctor-consultation-card > small {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.6rem;
+  line-height: 1.6;
+}
+
+.doctor-detail-cta-section {
+  padding-block: 4rem;
+  background: var(--color-white);
+}
+
+.doctor-detail-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.2rem 2.4rem;
+  border-radius: var(--radius-xl);
+  color: var(--color-white);
+  background:
+    radial-gradient(ellipse at 85% 0%, rgb(220 236 231 / 12%), transparent 38%),
+    var(--color-midnight);
+}
+
+.doctor-detail-cta .eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--color-sea-glass);
+  font-size: 0.58rem;
+}
+
+.doctor-detail-cta h2 {
+  margin-bottom: 0.45rem;
+  color: var(--color-white);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.12;
+}
+
+.doctor-detail-cta > div > p:last-child {
+  max-width: 600px;
+  margin: 0;
+  color: rgb(255 255 255 / 68%);
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+
+.doctor-detail-cta > .button {
+  flex: 0 0 auto;
+}
+
+.doctor-not-found {
+  min-height: 580px;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgb(220 236 231 / 70%), transparent 36%),
+    var(--color-porcelain);
+}
+
+.doctor-not-found-inner {
+  padding-block: 2rem 5rem;
+}
+
+.doctor-not-found-copy {
+  max-width: 650px;
+  padding-top: 2rem;
+}
+
+.doctor-not-found-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.4rem;
+  border-radius: 16px;
+  color: var(--color-teal);
+  background: var(--color-sea-glass);
+}
+
+.doctor-not-found-copy h1 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+}
+
+.doctor-not-found-copy > p:not(.eyebrow) {
+  max-width: 490px;
+  margin-bottom: 1.4rem;
+  color: var(--color-slate);
+  font-size: 0.84rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  .doctor-detail-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(285px, 0.82fr);
+    gap: 2.5rem;
+  }
+
+  .doctor-detail-about-grid {
+    gap: 2.5rem;
+  }
+
+  .doctor-detail-cta {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 760px) {
+  .doctor-detail-inner {
+    padding-block: 1.75rem 4rem;
+  }
+
+  .doctor-detail-breadcrumbs {
+    margin-bottom: 2.5rem;
+  }
+
+  .doctor-detail-hero-grid,
+  .doctor-detail-about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doctor-detail-portrait {
+    height: clamp(360px, 70vw, 500px);
+  }
+
+  .doctor-detail-about-grid {
+    gap: 2rem;
+    padding-block: 4rem;
+  }
+
+  .doctor-profile-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .doctor-detail-cta-section {
+    padding-block: 3rem;
+  }
+
+  .doctor-detail-cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  .doctor-detail-inner {
+    padding-top: 1.25rem;
+  }
+
+  .doctor-detail-breadcrumbs {
+    margin-bottom: 2rem;
+  }
+
+  .doctor-detail-copy h1 {
+    font-size: clamp(2.8rem, 12vw, 3.8rem);
+  }
+
+  .doctor-detail-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .doctor-detail-portrait {
+    height: 360px;
+  }
+
+  .doctor-detail-about-grid {
+    padding-block: 3.25rem;
+  }
+
+  .doctor-biography h2 {
+    font-size: 2.2rem;
+  }
+
+  .doctor-profile-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doctor-detail-cta {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .doctor-not-found-inner {
+    padding-top: 1.25rem;
+  }
+}
