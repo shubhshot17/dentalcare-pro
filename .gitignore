@@ -11,6 +11,12 @@ coverage/
 .env.*
 !.env.example
 
+# SQLite database files
+*.sqlite
+*.sqlite3
+*.sqlite-*
+backend/data/
+
 # Logs and runtime files
 *.log
 npm-debug.log*
