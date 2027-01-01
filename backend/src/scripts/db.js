@@ -53,11 +53,14 @@ function showStatus() {
     const pending = files.filter((name) => !applied.has(name));
     const foreignKeys = database.pragma("foreign_keys", { simple: true });
     const journalMode = database.pragma("journal_mode", { simple: true });
+    const integrity = database.pragma("integrity_check", { simple: true });
+    const foreignKeyViolations = database.pragma("foreign_key_check").length;
 
     console.log(`Database:      ${formatPath(config.databasePath)}`);
     console.log(`Environment:   ${config.nodeEnv}`);
     console.log(`Foreign keys:  ${foreignKeys ? "on" : "off"}`);
     console.log(`Journal mode:  ${journalMode}`);
+    console.log(`Integrity:     ${integrity}${foreignKeyViolations ? `, ${foreignKeyViolations} foreign key violation(s)` : ""}`);
     console.log(
       `Migrations:    ${applied.size} applied, ${pending.length} pending`,
     );
