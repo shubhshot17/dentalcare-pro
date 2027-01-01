@@ -13,21 +13,22 @@
 
 :root {
   color-scheme: light;
-  --color-midnight: #142f3a;
-  --color-midnight-soft: #1d3c47;
-  --color-teal: #267b76;
-  --color-teal-hover: #1d6864;
-  --color-teal-pressed: #185b58;
-  --color-sea-glass: #dcece7;
-  --color-mist: #edf4f1;
-  --color-porcelain: #fbfaf7;
-  --color-linen: #f0eee8;
-  --color-sand: #e6e2d9;
-  --color-slate: #64737a;
-  --color-muted: #829096;
-  --color-white: #ffffff;
-  --color-border: #e4e6e2;
-  --color-border-dark: rgb(255 255 255 / 18%);
+  --color-midnight: #143c40;
+  --color-midnight-soft: #1b5354;
+  --color-teal: #167e78;
+  --color-teal-hover: #0f6865;
+  --color-teal-pressed: #0b5755;
+  --color-sea-glass: #c6e2d5;
+  --color-mist: #e0eee6;
+  --color-porcelain: #f3efe3;
+  --color-linen: #e7dece;
+  --color-sand: #d8cbb5;
+  --color-slate: #54696a;
+  --color-muted: #798b87;
+  --color-white: #fffaf0;
+  --color-border: #d8dfd7;
+  --color-border-dark: rgb(255 250 240 / 18%);
+  --color-amber: #d5a35b;
   --font-body: "DM Sans", "Segoe UI", sans-serif;
   --font-display: "DM Serif Display", Georgia, serif;
   --space-1: 0.25rem;
@@ -47,9 +48,9 @@
   --radius-lg: 1.5rem;
   --radius-xl: 1.875rem;
   --radius-pill: 999px;
-  --shadow-card: 0 12px 32px rgb(20 47 58 / 5%);
-  --shadow-card-hover: 0 18px 42px rgb(20 47 58 / 9%);
-  --shadow-focus: 0 0 0 4px rgb(38 123 118 / 18%);
+  --shadow-card: 0 12px 32px rgb(20 60 64 / 7%);
+  --shadow-card-hover: 0 18px 42px rgb(20 60 64 / 12%);
+  --shadow-focus: 0 0 0 4px rgb(22 126 120 / 20%);
   --container-width: 76rem;
   font-family: var(--font-body);
   color: var(--color-midnight);
@@ -119,13 +120,14 @@ input:focus-visible {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--color-porcelain);
+  color: var(--color-white);
+  background: var(--color-midnight);
   transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 
 .site-header.is-scrolled {
-  background: rgb(251 250 247 / 96%);
-  box-shadow: 0 8px 26px rgb(20 47 58 / 8%);
+  background: rgb(20 60 64 / 96%);
+  box-shadow: 0 8px 26px rgb(11 39 42 / 20%);
   backdrop-filter: blur(12px);
 }
 
@@ -135,7 +137,7 @@ input:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-8);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid rgb(255 250 240 / 14%);
 }
 
 .brand {
@@ -167,6 +169,15 @@ input:focus-visible {
   font-weight: 400;
 }
 
+.site-header .brand,
+.site-header .brand-name span {
+  color: var(--color-white);
+}
+
+.site-header .brand-name span {
+  color: var(--color-sea-glass);
+}
+
 .main-nav {
   display: flex;
   align-items: center;
@@ -179,6 +190,15 @@ input:focus-visible {
   font-size: 0.82rem;
   font-weight: 500;
   transition: color 160ms ease;
+}
+
+.site-header .main-nav a {
+  color: rgb(255 250 240 / 76%);
+}
+
+.site-header .main-nav a:hover,
+.site-header .main-nav a[aria-current="page"] {
+  color: var(--color-amber);
 }
 
 .main-nav a:hover,
@@ -224,6 +244,18 @@ input:focus-visible {
   font-size: 0.78rem;
 }
 
+.site-header .button--nav {
+  color: var(--color-midnight);
+  border-color: var(--color-amber);
+  background: var(--color-amber);
+}
+
+.site-header .button--nav:hover {
+  color: var(--color-midnight);
+  border-color: #e2b974;
+  background: #e2b974;
+}
+
 .button--nav:hover,
 .button--outline:hover {
   border-color: var(--color-teal);
@@ -256,28 +288,28 @@ input:focus-visible {
   display: none;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--color-border);
+  border: 1px solid rgb(255 250 240 / 24%);
   border-radius: 50%;
-  color: var(--color-midnight);
-  background: var(--color-white);
+  color: var(--color-white);
+  background: rgb(255 250 240 / 8%);
   cursor: pointer;
   transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
 
 .mobile-menu-toggle:hover {
-  color: var(--color-teal);
-  border-color: var(--color-teal);
-  background: var(--color-mist);
+  color: var(--color-amber);
+  border-color: var(--color-amber);
+  background: rgb(255 250 240 / 12%);
 }
 
 .mobile-navigation {
   position: absolute;
   inset: 100% 0 auto;
   display: none;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-porcelain);
-  box-shadow: 0 18px 24px rgb(20 47 58 / 8%);
+  border-top: 1px solid rgb(255 250 240 / 14%);
+  border-bottom: 1px solid rgb(255 250 240 / 14%);
+  background: var(--color-midnight);
+  box-shadow: 0 18px 24px rgb(11 39 42 / 20%);
 }
 
 .mobile-navigation-inner {
@@ -288,8 +320,8 @@ input:focus-visible {
 
 .mobile-navigation-inner > a:not(.button) {
   padding: 0.85rem 0.15rem;
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-slate);
+  border-bottom: 1px solid rgb(255 250 240 / 14%);
+  color: rgb(255 250 240 / 78%);
   font-size: 0.86rem;
   font-weight: 500;
   transition: color 160ms ease;
@@ -297,7 +329,7 @@ input:focus-visible {
 
 .mobile-navigation-inner > a:not(.button):hover,
 .mobile-navigation-inner > a[aria-current="page"] {
-  color: var(--color-teal);
+  color: var(--color-amber);
 }
 
 .mobile-book-button {
@@ -2617,7 +2649,10 @@ h2 {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #f7f8f4;
+  background:
+    radial-gradient(ellipse at 4% 92%, rgb(213 163 91 / 15%), transparent 34rem),
+    radial-gradient(ellipse at 91% 4%, rgb(22 126 120 / 15%), transparent 38rem),
+    linear-gradient(125deg, var(--color-mist), var(--color-porcelain) 58%, var(--color-linen));
 }
 
 .home-hero-section::before {
@@ -2627,7 +2662,7 @@ h2 {
   right: -11rem;
   width: 43rem;
   aspect-ratio: 1;
-  border: 1px solid rgb(38 123 118 / 8%);
+  border: 1px solid rgb(22 126 120 / 15%);
   border-radius: 50%;
   content: "";
 }
@@ -2653,7 +2688,7 @@ h2 {
   gap: 0.55rem;
   margin-bottom: 1.6rem;
   padding: 0.55rem 0.8rem;
-  border: 1px solid rgb(38 123 118 / 15%);
+  border: 1px solid rgb(22 126 120 / 22%);
   border-radius: var(--radius-pill);
   color: var(--color-teal-hover);
   background: rgb(255 255 255 / 72%);
@@ -2708,7 +2743,7 @@ h2 {
 
 .home-secondary-cta {
   min-height: 52px;
-  border-color: #dce2dd;
+  border-color: var(--color-border);
   background: transparent;
 }
 
@@ -2730,7 +2765,7 @@ h2 {
   place-items: center;
   border-radius: 50%;
   color: var(--color-teal);
-  background: #e5efeb;
+  background: var(--color-sea-glass);
 }
 
 .home-hero-media {
@@ -2748,7 +2783,7 @@ h2 {
   right: -0.8rem;
   width: 5.5rem;
   aspect-ratio: 1;
-  border: 1px solid rgb(38 123 118 / 18%);
+  border: 1px solid rgb(22 126 120 / 24%);
   border-radius: 50%;
   content: "";
 }
