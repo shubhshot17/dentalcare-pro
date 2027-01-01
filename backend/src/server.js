@@ -3,6 +3,8 @@ import { config } from "./config/env.js";
 import {
   initializeDatabase,
   closeDatabase,
+  setDatabase,
+  clearDatabase,
   DatabaseError,
 } from "./database/index.js";
 
@@ -11,6 +13,7 @@ let database;
 try {
   const initialized = initializeDatabase();
   database = initialized.database;
+  setDatabase(database);
 } catch (error) {
   if (error instanceof DatabaseError) {
     console.error(`DentalCare Pro API could not start: ${error.message}`);
@@ -32,6 +35,7 @@ function shutdown(signal) {
   console.log(`\n${signal} received, shutting down.`);
 
   server.close(() => {
+    clearDatabase();
     closeDatabase(database);
     process.exit(0);
   });

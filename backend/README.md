@@ -93,9 +93,10 @@ Conventions used across the schema:
 ## Endpoints
 
 - `GET /api/health` — returns `{"status":"ok"}` when the API is available.
+- `POST /api/appointments` — stores an appointment **request** with status `pending`; returns `201 { data: { id, status } }`. Validates the same rules as the frontend form; `422` with `error.fields` on invalid input, `409` for a duplicate open request.
+- `POST /api/contact` — stores a contact enquiry with status `new`; returns `201 { data: { id, status } }`; `422` with `error.fields` on invalid input.
 
-Errors use a JSON response with an `error.message` field. Unknown routes return HTTP 404; invalid
-JSON request bodies return HTTP 400.
+Errors use a JSON response with an `error.message` field (and `error.fields` for validation failures). Unknown routes return HTTP 404; invalid JSON request bodies return HTTP 400.
 
 ## Commands
 
