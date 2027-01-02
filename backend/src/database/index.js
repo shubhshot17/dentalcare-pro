@@ -3,3 +3,4 @@ export { initializeDatabase } from "./initialize.js";
 export { runMigrations, discoverMigrations } from "./migrate.js";
 export { DatabaseError } from "./errors.js";
 export { getDatabase, setDatabase, clearDatabase } from "./context.js";
+export { seedDemoData } from "../seeds/seed.js";

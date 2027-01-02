@@ -8,6 +8,9 @@
     "start": "node src/server.js",
     "db:init": "node src/scripts/db.js init",
     "db:status": "node src/scripts/db.js status",
+    "db:migrate": "node src/scripts/db.js init",
+    "db:seed": "node src/scripts/seed.js run",
+    "db:seed:status": "node src/scripts/seed.js status",
     "test": "node --test"
   },
   "dependencies": {

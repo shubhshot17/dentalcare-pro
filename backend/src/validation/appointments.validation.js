@@ -5,29 +5,15 @@ import {
   PHONE_MAX_LENGTH,
   PHONE_MIN_DIGITS,
 } from "./shared.js";
+import { demoDoctors, demoServices } from "../../../shared/demo-content.mjs";
 
-/** Slug sets mirrored from frontend/src/data/*.ts (the form validates against these). */
-export const SERVICE_SLUGS = [
-  "general-dentistry",
-  "cosmetic-dentistry",
-  "dental-implants",
-  "root-canal-treatment",
-  "orthodontics",
-  "teeth-whitening",
-  "dental-crowns-and-bridges",
-  "pediatric-dentistry",
-  "gum-care",
-  "emergency-dental-care",
-];
+/**
+ * Slug sets from the shared demonstration content (the same data the
+ * frontend form and the database seed use).
+ */
+export const SERVICE_SLUGS = demoServices.map((service) => service.slug);
 
-export const DOCTOR_SLUGS = [
-  "maya-chen",
-  "julian-patel",
-  "sofia-alvarez",
-  "elise-morgan",
-  "noah-williams",
-  "aisha-rahman",
-];
+export const DOCTOR_SLUGS = demoDoctors.map((doctor) => doctor.slug);
 
 export const APPOINTMENT_TIME_SLOTS = [
   "09:00",

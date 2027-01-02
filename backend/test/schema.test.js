@@ -12,9 +12,11 @@ const expectedTables = [
   "admins",
   "appointments",
   "clinic_settings",
+  "clinic_settings_demo",
   "contact_enquiries",
   "doctors",
   "schema_migrations",
+  "seed_runs",
   "service_related_services",
   "services",
 ];

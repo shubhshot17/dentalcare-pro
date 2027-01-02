@@ -2,7 +2,10 @@
  * Database CLI.
  *
  *   npm run db:init     Create the database (if needed) and apply pending migrations
+ *   npm run db:migrate  Alias for db:init
  *   npm run db:status   Show applied and pending migrations without changing anything
+ *
+ * Demonstration data is handled separately: npm run db:seed | db:seed:status
  */
 import path from "node:path";
 import { config } from "../config/env.js";
@@ -109,7 +112,8 @@ try {
     showStatus();
   } else {
     console.error("Usage: node src/scripts/db.js <init|status>");
-    console.error("Or run via npm: npm run db:init | npm run db:status");
+    console.error("Or run via npm: npm run db:migrate | npm run db:status");
+    console.error("Seed demo data with: npm run db:seed | npm run db:seed:status");
     process.exitCode = 1;
   }
 } catch (error) {

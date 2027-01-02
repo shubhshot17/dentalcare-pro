@@ -39,10 +39,19 @@ Examples:
 ```powershell
 cd backend
 npm run db:init        # create the database file and apply pending migrations
+npm run db:migrate     # alias for db:init
 npm run db:status      # show applied vs pending migrations (read-only)
+npm run db:seed        # apply pending migrations, then load demonstration data
+npm run db:seed:status # show stored demonstration records (read-only)
 ```
 
 The server also applies pending migrations on startup.
+
+Demonstration content is not part of migrations: it is loaded by
+`npm run db:seed` from `shared/demo-content.mjs` and `src/seeds/demo-data.js`
+(see the backend README). `008_add_seed_tracking.sql` only adds the
+`is_demo` flags, `DEMO-` reference constraints, and tracking tables that the
+seed relies on.
 
 ## Rolling back
 
