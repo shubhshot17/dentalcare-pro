@@ -1,8 +1,6 @@
 # DentalCare Pro Backend
 
-The backend is an ES module Express API backed by SQLite (`better-sqlite3`). Appointment and
-admin functionality are not part of this foundation; it provides the database, migrations, and
-health endpoint only.
+The backend is an ES module Express API backed by SQLite (`better-sqlite3`). It provides the database and migrations, a modular REST API foundation (versioned routes, controllers, services, validation, centralised responses and error handling), and health/database connectivity endpoints. Business resource endpoints are not implemented yet.
 
 ## Requirements
 
@@ -27,16 +25,24 @@ applies pending migrations on startup, so a fresh clone works with just `npm run
 `npm run db:seed` is separate on purpose: migrations only create the schema, and demonstration
 content is only loaded when you ask for it.
 
-The API listens on `http://localhost:3000` by default. Configure `PORT`, `NODE_ENV`, and
-`DATABASE_PATH` in `.env`. Development mode logs each completed request.
+The API listens on `http://localhost:3000` by default; API endpoints are under `/api/v1`.
+Configure `PORT`, `NODE_ENV`, `DATABASE_PATH`, and the HTTP settings in `.env` (see `Environment`).
 
 ## Environment
 
-| Variable        | Default                  | Description                                                                                           |
-| --------------- | ------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `PORT`          | `3000`                   | HTTP port the API listens on.                                                                         |
-| `NODE_ENV`      | `development`            | Set to `production` to silence request logging.                                                       |
-| `DATABASE_PATH` | `data/dentalcare.sqlite` | SQLite file path. Relative paths resolve against `backend/`. Use `:memory:` for a throwaway database. |
+| Variable         | Default                  | Description                                                                                           |
+| ---------------- | ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `PORT`           | `3000`                   | HTTP port the API listens on.                                                                         |
+| `NODE_ENV`       | `development`            | `development`, `test`, or `production`. Controls logging defaults and CORS requirements.              |
+| `DATABASE_PATH`  | `data/dentalcare.sqlite` | SQLite file path. Relative paths resolve against `backend/`.                                          |
+| `CORS_ORIGINS`   | dev: `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated browser origins allowed to call the API. Explicit origins only (no `*`). **Required in production.** |
+| `JSON_BODY_LIMIT`| `100kb`                  | Maximum JSON request body size (Express byte-size syntax: `100kb`, `1mb`, …). Over-limit bodies get `413`. |
+| `LOG_LEVEL`      | `info` (dev) / `silent` (test) | `debug`, `info`, `warn`, `error`, or `silent`.                                                 |
+| `REQUEST_LOGGING`| `true`                   | Set to `false` to disable per-request log lines (errors are still logged).                            |
+| `TRUST_PROXY`    | `1` in production, `false` otherwise | Express `trust proxy` setting (hop count, `false`, `true`, or a subnet). Needed for accurate client IPs and rate limiting behind a reverse proxy. |
+
+Invalid values fail fast at startup with a clear `ConfigError` message (for example a bad `PORT`, an invalid
+`CORS_ORIGINS` entry, or a missing `CORS_ORIGINS` in production).
 
 ## Database
 
@@ -142,13 +148,100 @@ Safety guarantees:
 There are no administrator accounts in the seed; create one deliberately when admin
 functionality is added.
 
+## API architecture
+
+All API endpoints are versioned under `/api/v1`. Routes, controllers, and services are kept in
+separate folders and each layer has one job:
+
+| Folder | Role |
+| --- | --- |
+| `src/core/` | HTTP status codes (`HttpStatus`), `ApiError` + `ErrorCode`, and the centralised response helpers (`sendSuccess`, `sendNoContent`, `sendError`, `buildErrorBody`). |
+| `src/middleware/` | `requestId`, Helmet (`helmet.js`), request logging (`request-logger.js`), JSON body limit (`body-parser.js`), request validation (`validate-request.js`), `not-found.js`, and the centralised `error-handler.js`. |
+| `src/validation/` | Form-input validators and the named registry the validation middleware resolves. |
+| `src/routes/` | Express routers only. `routes/v1/index.js` is mounted at `/api/v1` and groups resource routers (`health.routes.js`, and future resource routes). |
+| `src/controllers/` | Translate HTTP to service calls and send responses through `sendSuccess`; no business logic. |
+| `src/services/` | Business logic (`health.service.js`, `database.service.js`). Services never touch `req`/`res`. |
+| `src/config/` | Environment parsing (`env.js`) and CORS options (`cors.js`). |
+| `src/utils/` | Structured logger (`logger.js`). |
+| `src/database/` | Connection, migrations, process-wide handle (`context.js`), and the seed. |
+
+### Request pipeline
+
+Requests flow through, in order: `requestId` → Helmet → CORS → request logger → JSON body parser
+(with `JSON_BODY_LIMIT`) → `/api/v1` router → `notFound` → `errorHandler`.
+
+### Response format
+
+Every successful response uses the same envelope:
+
+```json
+{ "success": true, "data": { }, "meta": { "requestId": "..." } }
+```
+
+Every error uses the same envelope, with a stable machine-readable `code`:
+
+```json
+{
+  "success": false,
+  "error": { "code": "VALIDATION_ERROR", "message": "Please correct the highlighted fields.", "fields": { "email": "..." } },
+  "meta": { "requestId": "..." }
+}
+```
+
+Status codes come from `HttpStatus` (`200`, `201`, `204`, `400`, `404`, `409`, `413`, `415`, `422`,
+`429`, `500`, `503`, …). Controllers never hard-code numbers.
+
+### Errors
+
+- Throw `ApiError` (e.g. `ApiError.notFound("Appointment not found")`) for anything a client should
+  see; the error handler sends its status, code, message, optional `fields`/`details`.
+- Unexpected errors are logged with their stack and returned as a generic `500 INTERNAL_SERVER_ERROR`
+  — internals never reach the client. `DatabaseError` becomes `503 SERVICE_UNAVAILABLE`.
+- Body-parser errors are mapped centrally: malformed JSON → `400 INVALID_JSON`, over-limit body →
+  `413 PAYLOAD_TOO_LARGE`, unsupported encoding/charset → `415 UNSUPPORTED_MEDIA_TYPE`.
+
+### Request validation
+
+Route-level middleware validates input before the controller runs:
+
+```js
+import { validate } from "../middleware/validate-request.js";
+router.post("/", validate({ body: "contactEnquiry" }), controller.create);
+```
+
+Validators live in `src/validation/` and are registered by name in `src/validation/index.js`. Valid
+data replaces `request.body`; `query`/`params` results are on `response.locals.validatedQuery` /
+`validatedParams` (Express 5 makes those objects read-only). Invalid input returns
+`422 VALIDATION_ERROR` with an `error.fields` map.
+
+### Security and logging
+
+- **Helmet** sets security headers and removes `X-Powered-By`. CSP is a strict `default-src 'none'`
+  since the API only returns JSON; `Cross-Origin-Resource-Policy` is `cross-origin` so the separate
+  frontend origin can read responses.
+- **CORS** uses an explicit allowlist from `CORS_ORIGINS`; wildcards are rejected. Requests from
+  unlisted origins receive no CORS headers. Credentials are off.
+- **Body size** is capped by `JSON_BODY_LIMIT` (default `100kb`).
+- **Request logging** emits one structured line per request (`method`, `path`, `status`,
+  `durationMs`, `requestId`, `ip`, `userAgent`). Bodies and headers are never logged. In production
+  the logger writes JSON lines; the level is `LOG_LEVEL`.
+- **`X-Request-Id`**: each request gets an ID (reused from a safe client header, generated
+  otherwise), echoed in the response header and `meta.requestId`, and included in logs.
+
 ## Endpoints
 
-- `GET /api/health` — returns `{"status":"ok"}` when the API is available.
-- `POST /api/appointments` — stores an appointment **request** with status `pending`; returns `201 { data: { id, status } }`. Validates the same rules as the frontend form; `422` with `error.fields` on invalid input, `409` for a duplicate open request.
-- `POST /api/contact` — stores a contact enquiry with status `new`; returns `201 { data: { id, status } }`; `422` with `error.fields` on invalid input.
+All endpoints are under `/api/v1`:
 
-Errors use a JSON response with an `error.message` field (and `error.fields` for validation failures). Unknown routes return HTTP 404; invalid JSON request bodies return HTTP 400.
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/health` | Liveness: `200` with process uptime and a `dependencies.database` summary. |
+| `GET` | `/api/v1/health/ready` | Readiness: `200` when the database is reachable, `503` when it is not. |
+| `GET` | `/api/v1/health/database` | Database connectivity check: `200` when connected (with migration count and latency), `503` otherwise. |
+
+Unknown routes return a JSON `404 NOT_FOUND` error envelope (unversioned `/api/...` paths and
+unsupported versions such as `/api/v2/...` are told to use `/api/v1`). Business resource endpoints
+(appointments, contact, doctors, services, admin) are not implemented yet; add them under
+`src/routes/v1/index.js` following the layers above.
 
 ## Commands
 

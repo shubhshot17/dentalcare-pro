@@ -4,13 +4,16 @@
  * connection, so there is exactly one SQLite connection per process.
  */
 let currentDatabase = null;
+let currentDatabasePath = null;
 
-export function setDatabase(database) {
+export function setDatabase(database, databasePath = null) {
   currentDatabase = database;
+  currentDatabasePath = databasePath;
 }
 
 export function clearDatabase() {
   currentDatabase = null;
+  currentDatabasePath = null;
 }
 
 export function getDatabase() {
@@ -21,4 +24,18 @@ export function getDatabase() {
   }
 
   return currentDatabase;
+}
+
+/**
+ * The database handle, or `null` when it has not been initialised.
+ * Used by the database connectivity check, which must report "unavailable"
+ * rather than throw when there is no connection.
+ */
+export function getDatabaseOrNull() {
+  return currentDatabase;
+}
+
+/** The path the database was initialised with (or null). */
+export function getDatabasePath() {
+  return currentDatabasePath;
 }
